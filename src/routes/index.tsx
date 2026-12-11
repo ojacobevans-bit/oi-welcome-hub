@@ -23,6 +23,7 @@ function App(){
  useEffect(()=>{document.documentElement.classList.toggle("dark",dark)},[dark]);
  useEffect(()=>{if(running&&seconds>0){const t=setTimeout(()=>SEC(v=>v-1),1000);return()=>clearTimeout(t)}if(seconds===0)RUN(false)},[running,seconds]);
  useEffect(()=>{if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})},[]);
+ useEffect(()=>{if(hash.startsWith("#/conduzir/")){document.documentElement.requestFullscreen?.().catch(()=>{});(navigator as any).wakeLock?.request?.("screen").catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})},[hash]);
  const go=(v:string)=>{location.hash=v;scrollTo({top:0,behavior:"smooth"})};
  const mark=(k:string,id:string)=>S((v:any)=>({...v,[k]:v[k]?.includes(id)?v[k].filter((x:string)=>x!==id):[...(v[k]||[]),id]}));
  const note=(id:string,v:string)=>S((x:any)=>({...x,notes:{...(x.notes||{}),[id]:v}}));
